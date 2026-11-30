@@ -10,6 +10,10 @@ the row and column addresses as well as the count will catch the lost formula.
 
 ## Run the comparison
 
+On a fresh macOS checkout with Python 3.14, creating the environment,
+installing the demo and getting both B2 results took 13 seconds. Allow a
+few extra minutes to read the results and try the change yourself.
+
 With Git and Python 3.11 or newer installed:
 
 ```sh
@@ -80,6 +84,9 @@ at B2 even if the cell is still present and the overall cell count matches.
 
 To share your result, submit the two output lines or a synthetic
 counterexample through the [benchmark result form](https://github.com/St-Gonne/extractcheck/issues/new?template=benchmark-result.yml).
+
+Want to try a slightly trickier case? What happens if Excel saved the formula
+but never saved the number? [Help test a workbook with no cached value](https://github.com/St-Gonne/extractcheck/issues/5).
 
 ## What the result covers
 
