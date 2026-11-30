@@ -18,6 +18,11 @@ class OpenpyxlDemoTests(unittest.TestCase):
             self.assertEqual({"cells": 5, "formula_cells": 1}, first["expected"])
             self.assertEqual(1, first["modes"]["formulas"]["formula_cells"])
             self.assertEqual(0, first["modes"]["cached_values"]["formula_cells"])
+            location = {"sheet_index": 0, "cell": "B2"}
+            self.assertEqual([location], first["modes"]["formulas"]["formula_locators"])
+            self.assertEqual([], first["modes"]["cached_values"]["formula_locators"])
+            self.assertEqual([location], first["formula_locators_missing_in_cached_values"])
+            self.assertIn(location, first["modes"]["cached_values"]["locators"])
             self.assertTrue(first["expected_tradeoff_observed"])
             self.assertEqual(0, first["network_attempts"])
             self.assertEqual(0, first["private_sources_opened"])

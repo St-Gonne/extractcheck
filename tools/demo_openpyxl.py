@@ -108,17 +108,24 @@ def run_demo(output_root: Path) -> dict:
         modes = {}
         for name, data_only in (("formulas", False), ("cached_values", True)):
             units = extract_cells(source, data_only=data_only)
+            formula_locators = [unit["locator"] for unit in units if unit["attributes"]["formula"]]
             modes[name] = {
                 "data_only": data_only, "read_only": True,
                 "cells": len(units),
-                "formula_cells": sum(unit["attributes"]["formula"] for unit in units),
+                "formula_cells": len(formula_locators),
+                "formula_locators": formula_locators,
                 "locators": [unit["locator"] for unit in units],
             }
+        missing_formula_locators = [
+            locator for locator in modes["formulas"]["formula_locators"]
+            if locator not in modes["cached_values"]["formula_locators"]
+        ]
         report = {
             "schema_version": 1, "mode": "synthetic_openpyxl_reading_modes",
             "extractor": "openpyxl", "extractor_version": __version__,
             "source_sha256": census["source_sha256"], "source_identity_unchanged": True,
             "expected": expected, "modes": modes,
+            "formula_locators_missing_in_cached_values": missing_formula_locators,
             "expected_tradeoff_observed": (
                 expected["formula_cells"] > 0
                 and modes["formulas"]["formula_cells"] == expected["formula_cells"]
