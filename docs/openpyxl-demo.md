@@ -85,16 +85,26 @@ at B2 even if the cell is still present and the overall cell count matches.
 To share your result, submit the two output lines or a synthetic
 counterexample through the [benchmark result form](https://github.com/St-Gonne/extractcheck/issues/new?template=benchmark-result.yml).
 
-Want to try a slightly trickier case? What happens if Excel saved the formula
-but never saved the number? [Help test a workbook with no cached value](https://github.com/St-Gonne/extractcheck/issues/5).
+## Try a formula with no saved result
+
+Generate the same workbook with just the cached value removed from B2:
+
+```sh
+python tools/demo_openpyxl.py --omit-formula-cache --output openpyxl-uncached-output
+```
+
+The source census still counts five cells and one formula. Formula mode
+returns all five cells, including the formula at B2. Cached-value mode
+returns four cells: B2 is absent from its list of locators. In the original
+fixture B2 survives at the same address with its saved value of 6.
 
 ## What the result covers
 
 ExtractCheck generates the OOXML fixture without openpyxl. Its separate
 source census counts the cell and formula nodes. Both openpyxl runs validate each
 extracted cell against the same contract. The deterministic report records
-counts, coordinates and source identity. The command accepts only an output
-directory and uses the project's Python network guard.
+counts, coordinates and source identity. The command generates its own input
+and uses the project's Python network guard.
 
 This exercise covers one generated workbook. Cached-value mode reads the saved
 result. The comparison checks whether the formula survives extraction.
