@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import hashlib
+import io
+import sys
 import json
 import os
 from pathlib import Path
@@ -10,6 +12,7 @@ import unittest
 from unittest import mock
 import zipfile
 
+from extractcheck import cli
 from extractcheck.census import census_file
 from extractcheck.compare import build_reference_comparison
 from extractcheck.contracts import ContractError, validate_unit
@@ -34,6 +37,18 @@ def sample(sample_id: str = "SYN-001") -> dict[str, object]:
 
 def resource_sample() -> ResourceSample:
     return ResourceSample(rss_bytes=1024, free_memory_ratio=0.9, supported=True, unsupported_codes=())
+
+
+class CliTests(unittest.TestCase):
+    def test_failed_reports_keep_json_and_signal_failure(self):
+        report = {"all_passed": False, "network_attempts": 0, "report_sha256": "a" * 64}
+        for command, builder in (("compare", "build_reference_comparison"),
+                                 ("synthetic", "build_synthetic_report")):
+            with self.subTest(command=command), mock.patch.object(cli, builder, return_value=report), \
+                    mock.patch.object(sys, "argv", ["extractcheck", command, "--output", "demo"]), \
+                    mock.patch.object(sys, "stdout", new_callable=io.StringIO) as output:
+                self.assertEqual(cli.main(), 1)
+                self.assertEqual(json.loads(output.getvalue()), report)
 
 
 class PublicPackageTests(unittest.TestCase):
