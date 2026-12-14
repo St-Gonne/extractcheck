@@ -32,8 +32,13 @@ A passing run prints:
 {"all_passed": true, "network_attempts": 0, "report_sha256": "..."}
 ```
 
-The command creates four synthetic documents and a hash-only report. Run it
-twice and the reports should match byte for byte.
+The command creates four synthetic documents and a hash-only report. Use a fresh
+output directory for every run. To check reproducibility, run
+`extractcheck synthetic --output ./second-output` and compare the two
+`report.json` files byte for byte. Existing reports are protected.
+
+Both commands print JSON and exit with status 1 if a completed report
+contains a failed check. A passing report exits with status 0.
 
 ## See an adapter comparison
 
