@@ -41,8 +41,11 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python-version }}
-      - name: Install optional reading-mode demo
-        run: python -m pip install ".[demo]"
+      - name: Install fixture readers and writers
+        run: python -m pip install ".[native]"
+      - name: Install optional MarkItDown integration on Linux
+        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.11'
+        run: python -m pip install ".[markitdown]"
       - name: Unit tests
         run: python -m unittest discover -s tests -v
       - name: Synthetic proof

@@ -15,7 +15,7 @@ or RAG on top of that parser's output.
 
 ## Try it
 
-Python 3.11 or newer is required. The package has no runtime dependencies.
+Python 3.11 or newer is required. The structural checks have no runtime dependencies.
 
 ```bash
 git clone https://github.com/St-Gonne/extractcheck.git
@@ -39,6 +39,32 @@ output directory for every run. To check reproducibility, run
 
 Both commands print JSON and exit with status 1 if a completed report
 contains a failed check. A passing report exits with status 0.
+
+## Did the numbers survive?
+
+A spreadsheet can keep all its rows while a reading of `1.2e-7` turns into
+zero. In one proposed converter change, nine checks improved and four small
+readings became zero. A higher total score would have hidden the regression.
+
+Run 56 labelled checks across eight generated Excel, Word, PowerPoint and PDF
+files. Install the optional readers in the virtual environment above.
+
+```bash
+python -m pip install ".[markitdown]"
+extractcheck fidelity --output ./fidelity-control
+extractcheck fidelity --adapter markitdown --output ./fidelity-before
+```
+
+The first run checks the source fixtures. The second tests MarkItDown and
+returns exit code 1 if any values fail. Review `fidelity-before/fidelity.json`.
+After changing the converter, compare with that reviewed baseline.
+
+```bash
+extractcheck fidelity --adapter markitdown --baseline ./fidelity-before/fidelity.json --output ./fidelity-after
+```
+
+New regressions or changed failures fail the comparison even if other cases
+improve. See [the cases, measured results and scoring rules](docs/fidelity.md).
 
 ## See an adapter comparison
 
@@ -139,7 +165,7 @@ document content, values, tokens or email data.
 ## Limits
 
 - The Python socket guard is not an operating-system network sandbox.
-- The PDF check counts page objects. It is not a PDF layout or text parser.
+- The structural PDF check counts pages. Fidelity checks simple labelled text only.
 - The in-process controller cannot kill a parser that hangs. Supervise third-party
   parsers in a separate process.
 - The package is not a hardened hostile-document parser.
