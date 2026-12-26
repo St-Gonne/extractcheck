@@ -59,6 +59,7 @@ census use separate code paths. Neither sees private files, and neither writes
 an index or graph.
 
 Try the [formula-loss exercise](docs/openpyxl-demo.md) to see what a cell-count check misses in openpyxl.
+See [when text looks like a missing value](docs/xlsx-text.md) for a separate MarkItDown example.
 Both modes recover the same five cell coordinates, but only one retains the
 formula. It uses a generated workbook and optional dependencies.
 
