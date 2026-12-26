@@ -9,3 +9,4 @@ dist/
 example-output/
 comparison-output/
 openpyxl-demo-output/
+fidelity-*/
