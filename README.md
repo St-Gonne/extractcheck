@@ -114,8 +114,12 @@ If a parser drops a formula, flattens a table or loses the source location, an
 index cannot restore it. It can only search the damaged result.
 
 I designed the problem, safeguards, evaluation method and acceptance gates.
-Codex wrote the implementation under those constraints. I test the claims,
-record the failures and change the rules when the evidence calls for it.
+OpenAI Codex implemented the core under my direction. For the
+[fidelity suite](https://github.com/St-Gonne/extractcheck/pull/10), Codex
+wrote the fixture generators and checks, ran the parser comparisons and
+recorded the failures. I decide which problems to investigate next.
+[amroquqa99-art](https://github.com/St-Gonne/extractcheck/commit/5280a6651904661405dc9ec12ef3a77ed2db8aab) contributed
+the missing-cache case for the openpyxl exercise.
 
 This public repository contains generated documents only. It contains no
 private source files, private benchmark results or archive data.
@@ -206,4 +210,4 @@ running it directly against your working checkout will fail. Use an unused
 archive path and directory for each audit.
 
 Apache-2.0 licensed. Sharan Tulsiani designed and stewards the project. Codex
-wrote the implementation under his direction.
+wrote the core implementation under his direction. See the credits above.
